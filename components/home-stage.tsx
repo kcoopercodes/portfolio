@@ -5,11 +5,9 @@ import Image from "next/image"
 import { QRCodeSVG } from "qrcode.react"
 import {
   ArrowUpRight,
+  CalendarDays,
   Check,
   Copy,
-  Handshake,
-  Megaphone,
-  Mic,
   Newspaper,
   QrCode,
   Share2,
@@ -18,6 +16,9 @@ import {
 } from "lucide-react"
 import { SocialIcon, socials } from "@/components/site-shell"
 import { site } from "@/lib/content"
+
+const linkedin = socials.find((item) => item.label === "LinkedIn")!
+const github = socials.find((item) => item.label === "GitHub")!
 
 const DEFAULT_PROFILE_URL = "https://kcooperdev.com"
 
@@ -73,10 +74,9 @@ function ShareCardModal({ onClose }: { onClose: () => void }) {
       "VERSION:3.0",
       "N:Cooper;Khalif;;;",
       `FN:${site.name}`,
-      "TITLE:Software Engineer & Founder of Bmore Tech Week",
+      "TITLE:Software Engineer at CarMax",
       `EMAIL;TYPE=INTERNET:${site.email}`,
       `URL:${profileUrl}`,
-      ...socials.map((s) => `X-SOCIALPROFILE;TYPE=${s.label}:${s.href}`),
       `NOTE:${site.credentials}`,
       "END:VCARD",
     ].join("\r\n")
@@ -249,24 +249,41 @@ export function HomeStage() {
               {site.credentials}
             </p>
 
-            {/* Social Media Logos (LinkedIn, X, Bluesky, Threads, GitHub) */}
-            <nav
-              aria-label="Social media"
-              className="mt-3 flex flex-wrap items-center justify-center gap-2"
-            >
-              {socials.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  title={item.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-900/10 bg-white text-neutral-900 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-neutral-950 hover:text-white"
-                >
-                  <SocialIcon className="h-4 w-4" path={item.path} />
-                </a>
-              ))}
+            <nav aria-label="Connect and projects" className="mt-3 flex w-full flex-col gap-2">
+              <a
+                href={linkedin.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-[20px] border border-neutral-900/12 bg-white px-4 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-neutral-950"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-sky-100 text-sky-800">
+                    <SocialIcon className="h-4 w-4" path={linkedin.path} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-neutral-950">Connect on LinkedIn</p>
+                    <p className="truncate text-xs text-neutral-600">Let&apos;s connect professionally</p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-950" aria-hidden />
+              </a>
+              <a
+                href={github.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-[20px] border border-neutral-900/12 bg-white px-4 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-neutral-950"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-neutral-100 text-neutral-900">
+                    <SocialIcon className="h-4 w-4" path={github.path} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-neutral-950">Check Out Projects</p>
+                    <p className="truncate text-xs text-neutral-600">Explore my work on GitHub</p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-950" aria-hidden />
+              </a>
             </nav>
           </div>
         </header>
@@ -275,23 +292,22 @@ export function HomeStage() {
         <div className="flex flex-col gap-5 px-4 sm:px-5">
           {/* Primary Links */}
           <section aria-label="Primary links" className="flex flex-col gap-2.5">
-            {/* 1. Book Me to Speak */}
             <a
-              href="https://calendar.app.google/2epk2x9obh44pbna8"
+              href="https://www.bmoretechweek.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-[20px] border border-neutral-900/12 bg-white px-4 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-neutral-950"
+              className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-[20px] border border-amber-900/15 bg-amber-50 px-4 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-900/40"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#3BA9F4]/15 text-[#0B66A3]">
-                  <Mic className="h-4 w-4" aria-hidden />
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-amber-100 text-amber-900">
+                  <CalendarDays className="h-4 w-4" aria-hidden />
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-neutral-950">
-                    Book Me to Speak
+                    Attend Bmore Tech Week 2027
                   </p>
                   <p className="truncate text-xs text-neutral-600">
-                    Talks, panels & hands-on AI workshops
+                    April 26–28 · Baltimore
                   </p>
                 </div>
               </div>
@@ -301,7 +317,7 @@ export function HomeStage() {
               />
             </a>
 
-            {/* 2. Substack Newsletter */}
+            {/* Substack Newsletter */}
             <a
               href="https://substack.com/@kcoopercodes"
               target="_blank"
@@ -314,7 +330,7 @@ export function HomeStage() {
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-neutral-950">
-                    Read My Blog
+                    Read My Newsletter
                   </p>
                   <p className="truncate text-xs text-neutral-600">
                     Helping everyday people use AI to get ahead.
@@ -328,78 +344,6 @@ export function HomeStage() {
             </a>
           </section>
 
-          {/* Bmore Tech Week Links */}
-          <section
-            aria-label="Bmore Tech Week"
-            className="flex flex-col gap-2.5"
-          >
-            <div className="flex items-center justify-between px-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-500">
-                Bmore Tech Week · April 26–28th, 2027
-              </p>
-              <a
-                href="https://www.bmoretechweek.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-600 transition-colors hover:text-neutral-950"
-              >
-                <span>bmoretechweek.com</span>
-                <ArrowUpRight className="h-3 w-3" aria-hidden />
-              </a>
-            </div>
-
-            {/* 3. Sponsor Bmore Tech Week */}
-            <a
-              href="https://www.bmoretechweek.com/sponsors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-[20px] border border-neutral-900/12 bg-white px-4 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-neutral-950"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-amber-100 text-amber-900">
-                  <Handshake className="h-4 w-4" aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-neutral-950">
-                    Sponsor Bmore Tech Week
-                  </p>
-                  <p className="truncate text-xs text-neutral-600">
-                    Partner with Baltimore&apos;s flagship tech gathering
-                  </p>
-                </div>
-              </div>
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-950"
-                aria-hidden
-              />
-            </a>
-
-            {/* 4. Speak at Bmore Tech Week */}
-            <a
-              href="https://www.bmoretechweek.com/speak"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex min-h-14 w-full items-center justify-between gap-3 rounded-[20px] border border-neutral-900/12 bg-white px-4 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-neutral-950"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-violet-100 text-violet-900">
-                  <Megaphone className="h-4 w-4" aria-hidden />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-neutral-950">
-                    Speak at Bmore Tech Week
-                  </p>
-                  <p className="truncate text-xs text-neutral-600">
-                    Apply to lead a talk, panel, or workshop
-                  </p>
-                </div>
-              </div>
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-950"
-                aria-hidden
-              />
-            </a>
-          </section>
         </div>
       </div>
 
