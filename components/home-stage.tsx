@@ -6,12 +6,8 @@ import { QRCodeSVG } from "qrcode.react"
 import {
   ArrowUpRight,
   CalendarDays,
-  Check,
-  Copy,
   Newspaper,
   QrCode,
-  Share2,
-  UserPlus,
   X,
 } from "lucide-react"
 import { SocialIcon, socials } from "@/components/site-shell"
@@ -20,77 +16,16 @@ import { site } from "@/lib/content"
 const linkedin = socials.find((item) => item.label === "LinkedIn")!
 const github = socials.find((item) => item.label === "GitHub")!
 
-const DEFAULT_PROFILE_URL = "https://kcooperdev.com"
+const PROFILE_URL = "https://khalifcooper.com"
 
 function ShareCardModal({ onClose }: { onClose: () => void }) {
-  const [copied, setCopied] = useState(false)
-  const [profileUrl, setProfileUrl] = useState(DEFAULT_PROFILE_URL)
-
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location?.origin) {
-      const origin = window.location.origin
-      if (!origin.includes("localhost") && !origin.includes("127.0.0.1")) {
-        setProfileUrl(origin)
-      }
-    }
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose()
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [onClose])
-
-  async function handleCopyLink() {
-    const urlToCopy =
-      typeof window !== "undefined" ? window.location.href : profileUrl
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      await navigator.clipboard.writeText(urlToCopy)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    }
-  }
-
-  async function handleNativeShare() {
-    const urlToShare =
-      typeof window !== "undefined" ? window.location.href : profileUrl
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({
-          title: site.name,
-          text: `${site.name} — ${site.credentials}`,
-          url: urlToShare,
-        })
-        return
-      } catch {
-        // User cancelled or share failed; fall back to copy
-      }
-    }
-    await handleCopyLink()
-  }
-
-  function handleSaveContact() {
-    const vcard = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      "N:Cooper;Khalif;;;",
-      `FN:${site.name}`,
-      "TITLE:Software Engineer at CarMax",
-      `EMAIL;TYPE=INTERNET:${site.email}`,
-      `URL:${profileUrl}`,
-      `NOTE:${site.credentials}`,
-      "END:VCARD",
-    ].join("\r\n")
-
-    const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    link.href = url
-    link.download = "Khalif-Cooper.vcf"
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    URL.revokeObjectURL(url)
-  }
 
   return (
     <div
@@ -132,16 +67,13 @@ function ShareCardModal({ onClose }: { onClose: () => void }) {
           >
             {site.name}
           </h2>
-          <p className="mt-0.5 text-[11px] font-medium text-neutral-600">
-            {site.credentials}
-          </p>
         </div>
 
         {/* Blinq-style QR Code Card */}
         <div className="mx-auto mt-4 flex flex-col items-center rounded-[24px] border border-neutral-900/10 bg-white p-5 shadow-sm">
           <div className="relative flex items-center justify-center rounded-2xl bg-white p-1">
             <QRCodeSVG
-              value={profileUrl}
+              value={PROFILE_URL}
               size={200}
               bgColor="#FFFFFF"
               fgColor="#0A0A0A"
@@ -149,49 +81,8 @@ function ShareCardModal({ onClose }: { onClose: () => void }) {
             />
           </div>
           <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
-            Point camera to connect
+            Scan to view my website
           </p>
-        </div>
-
-        {/* Actions */}
-        <div className="mt-4 flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={handleSaveContact}
-            className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-neutral-950 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-neutral-800"
-          >
-            <UserPlus className="h-4 w-4" aria-hidden />
-            <span>Save to Contacts</span>
-          </button>
-
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-neutral-900/15 bg-white px-4 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-100"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
-                  <span>Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden />
-                  <span>Copy Link</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNativeShare}
-              className="inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-neutral-900/15 bg-white px-4 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-100"
-            >
-              <Share2 className="h-3.5 w-3.5" aria-hidden />
-              <span>Share Link</span>
-            </button>
-          </div>
         </div>
       </article>
     </div>
@@ -215,7 +106,7 @@ export function HomeStage() {
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              aria-label="Open QR code and share options"
+              aria-label="Open LinkedIn QR code"
               className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-white/85 px-3 text-xs font-medium text-neutral-800 shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
             >
               <QrCode className="h-3.5 w-3.5" aria-hidden />
